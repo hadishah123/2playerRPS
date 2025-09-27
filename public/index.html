@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rock–Paper–Scissors Multiplayer</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 20px; }
+    #game, #result { display: none; margin-top: 20px; }
+    button { margin: 5px; padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Rock–Paper–Scissors</h1>
+
+  <div id="join">
+    <input type="text" id="playerName" placeholder="Enter your name" />
+    <input type="text" id="gameId" placeholder="Enter Game ID" />
+    <button id="generateGameId">Generate ID</button>
+    <button id="joinGame">Join Game</button>
+    <p id="joinStatus"></p>
+  </div>
+
+  <div id="game">
+    <h2 id="gameStatus"></h2>
+    <div id="choices">
+      <button data-choice="rock">🪨 Rock</button>
+      <button data-choice="paper">📄 Paper</button>
+      <button data-choice="scissors">✂️ Scissors</button>
+    </div>
+  </div>
+
+  <div id="result">
+    <h3 id="roundResult"></h3>
+    <button id="playAgain">Play Again</button>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
