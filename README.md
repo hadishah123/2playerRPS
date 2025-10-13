@@ -6,7 +6,7 @@ It uses **Node.js**, **Express**, and **Socket.IO** for the backend, and **HTML 
 
 
 ## 📸 Preview
-![Gameplay Screenshot](public\assets\screenshot.webp)
+![Gameplay Screenshot](public/assets/screenshot.webp)
 
 ## 🛠️ Tech Stack
 
