@@ -1,0 +1,12 @@
+/* public/style.css */
+/* make choice buttons look nicer on focus */
+.choiceBtn:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.15);
+  transform: translateY(-4px);
+  transition: transform 120ms;
+}
+.choiceBtn:hover {
+  transform: translateY(-3px);
+  transition: transform 120ms;
+}

@@ -1,41 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Rock–Paper–Scissors Multiplayer</title>
-  <style>
-    body { font-family: sans-serif; text-align: center; padding: 20px; }
-    #game, #result { display: none; margin-top: 20px; }
-    button { margin: 5px; padding: 10px 20px; font-size: 16px; }
-  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RPS Multiplayer</title>
+  <!-- Tailwind CDN (play CDN for prototyping) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-  <h1>Rock–Paper–Scissors</h1>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-2xl bg-slate-800 rounded-2xl shadow-xl p-6">
+    <h1 class="text-2xl font-bold mb-4 text-center">Rock • Paper • Scissor — Play Online</h1>
 
-  <div id="join">
-    <input type="text" id="playerName" placeholder="Enter your name" />
-    <input type="text" id="gameId" placeholder="Enter Game ID" />
-    <button id="generateGameId">Generate ID</button>
-    <button id="joinGame">Join Game</button>
-    <p id="joinStatus"></p>
-  </div>
+    <!-- setup view -->
+    <div id="setup" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <input id="nameInput" class="p-3 rounded bg-slate-700 placeholder-slate-300" placeholder="Your name (or leave blank for random)" />
+        <input id="roomInput" class="p-3 rounded bg-slate-700 placeholder-slate-300" placeholder="Enter Game ID (or press Create)" />
+      </div>
 
-  <div id="game">
-    <h2 id="gameStatus"></h2>
-    <div id="choices">
-      <button data-choice="rock">🪨 Rock</button>
-      <button data-choice="paper">📄 Paper</button>
-      <button data-choice="scissors">✂️ Scissors</button>
+      <div class="flex gap-3">
+        <button id="createBtn" class="flex-1 py-3 rounded bg-emerald-500 hover:bg-emerald-600 text-black font-semibold">Create Game</button>
+        <button id="joinBtn" class="flex-1 py-3 rounded bg-sky-500 hover:bg-sky-600 text-black font-semibold">Join Game</button>
+      </div>
+
+      <div class="text-sm text-slate-400">
+        Share the Game ID with another player. Up to 2 players per room.
+      </div>
     </div>
+
+    <!-- game view -->
+    <div id="game" class="hidden mt-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <div id="roomLabel" class="text-sm text-slate-300"></div>
+          <div id="playersLabel" class="text-sm text-slate-400"></div>
+        </div>
+        <div>
+          <button id="leaveBtn" class="py-2 px-3 rounded bg-rose-500 hover:bg-rose-600 text-black">Leave</button>
+        </div>
+      </div>
+
+      <div id="status" class="text-center text-slate-200">Waiting for opponent...</div>
+
+      <div id="choices" class="flex items-center justify-center gap-6 mt-4">
+        <button data-move="rock" class="choiceBtn hidden p-5 rounded-full border-2 border-slate-600 w-28 h-28 text-sm font-bold">🪨<div class="text-xs mt-2">Rock</div></button>
+        <button data-move="paper" class="choiceBtn hidden p-5 rounded-full border-2 border-slate-600 w-28 h-28 text-sm font-bold">📄<div class="text-xs mt-2">Paper</div></button>
+        <button data-move="scissor" class="choiceBtn hidden p-5 rounded-full border-2 border-slate-600 w-28 h-28 text-sm font-bold">✂️<div class="text-xs mt-2">Scissor</div></button>
+      </div>
+
+      <div id="resultCard" class="hidden bg-slate-700 p-4 rounded">
+        <div id="resultText" class="text-center font-semibold text-lg"></div>
+        <div class="mt-3 text-center text-sm text-slate-300" id="movesText"></div>
+        <div class="mt-3 flex justify-center gap-3">
+          <button id="playAgainBtn" class="py-2 px-3 rounded bg-amber-400 text-black font-semibold">Play Again</button>
+          <button id="copyBtn" class="py-2 px-3 rounded bg-slate-600 text-white">Copy Game ID</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
-  <div id="result">
-    <h3 id="roundResult"></h3>
-    <button id="playAgain">Play Again</button>
-  </div>
-
+  <!-- Socket.IO client (served automatically by server) -->
   <script src="/socket.io/socket.io.js"></script>
-  <script src="app.js"></script>
+  <script src="/script.js"></script>
 </body>
 </html>
